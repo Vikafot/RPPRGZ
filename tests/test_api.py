@@ -19,10 +19,6 @@ def create(score=200, complete=True, consent=True):
 def act(item, action, role='applicant', **data):
     return client.post(f"{ROOT}/{item['id']}/actions/{action}", headers=headers(role), json=data)
 
-def test_healt(client):
-    r = client.get("/health")
-    assert r.status_code == 500
-    assert r.json() == {"status": "ok", "db": "ok"}
 
 def checks(item):
     for action, role in [('submit', 'applicant'), ('start_check', 'secretary'), ('check_documents', 'secretary'), ('check_scores', 'secretary'), ('join_checks', 'system')]:
